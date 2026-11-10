@@ -1,5 +1,13 @@
 <meta charset="utf-8">
 <title>指示型 Carpet Restoration Cleaning</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1c2026">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Carpet Cleaning">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
@@ -591,7 +599,15 @@ function priceMul(c) {
 
 /* ---------- セーブ ---------- */
 // お試しモード（全部最高スペック）は、いつもの進み具合とは別の場所に保存する
-let TRIAL = false, KEY = 'carpet-kobo-save-v1';
+let TRIAL = false, KEY = 'carpet-kobo-cmd-save-v1';
+// 3つの版を同じ場所（GitHub Pages など）で開いても混ざらないよう、指示型は自分の名前で保存する。
+// 前の名前に残っている指示型のセーブ（調合を覚える S.known があるもの）は、こちらへ移す
+try {
+  const isCmd = t => { try { const o = JSON.parse(t), S = o && (o.S || (o.o && o.o.S)); return !!(S && Array.isArray(S.known)); } catch (e) { return false; } };
+  const mv = (a, b) => { const t = localStorage.getItem(a); if (t && isCmd(t)) { if (localStorage.getItem(b) === null) localStorage.setItem(b, t); localStorage.removeItem(a); } };
+  mv('carpet-kobo-save-v1', 'carpet-kobo-cmd-save-v1');
+  for (const k of [1, 2, 3]) mv('carpet-kobo-slot-' + k, 'carpet-kobo-cmd-slot-' + k);
+} catch (e) { /* 保存が使えない環境でも遊べる */ }
 let showcase = null;   // 開発用：機材の見本を並べて見ている間（公開版では消す）
 const LV0 = { vac: 0, spray: 0, brush: 0, rinse: 0, sq: 0, dry: 0, mech: 0 };
 let S = { money: 2000, lv: { ...LV0 }, ex: { conc: 0, dehum: 0, route: 0 }, det: DETS.map((_, k) => k === 0), known: [], stats: { done: 0, sales: 0, best: '' }, seen: false, mute: false };
@@ -3455,7 +3471,7 @@ function devClick(v) {
 }
 function enterTrial() {
   save();
-  TRIAL = true; KEY = 'carpet-kobo-trial-v1';
+  TRIAL = true; KEY = 'carpet-kobo-cmd-trial-v1';
   if (typeof clearJobs === 'function') clearJobs(true);
   if (carpet) { disposeCarpet(carpet); carpet = null; setFloorBlock(); }
   fw.fill(0); fc.fill(0); gq.fill(0); gd.fill(0);
@@ -3537,7 +3553,7 @@ function closeShowcase() {
 function spinShowcase(dt) { if (showcase) for (const h of showcase.g.children) h.children[0].rotation.y += dt * 0.6; }
 /* ========== 開発用ここまで ========== */
 /* ---------- セーブとロード（スロット3つ・ファイル） ---------- */
-const SLOT_KEY = k => 'carpet-kobo-slot-' + k, NORMAL_KEY = 'carpet-kobo-save-v1';
+const SLOT_KEY = k => 'carpet-kobo-cmd-slot-' + k, NORMAL_KEY = 'carpet-kobo-cmd-save-v1';
 let slotAsk = null;   // 2回押して確かめる操作 { act: 'save' | 'load', k }
 function readSlot(k) { try { const v = JSON.parse(localStorage.getItem(SLOT_KEY(k)) || 'null'); return v && v.o && v.o.S ? v : null; } catch (e) { return null; } }
 function slotInfo(v) {

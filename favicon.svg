@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#2f3b47"/>
+<g>
+<g stroke="#efe2c4" stroke-width="7" stroke-linecap="round"><line x1="66" y1="148" x2="96" y2="148"/><line x1="416" y1="148" x2="446" y2="148"/><line x1="66" y1="172" x2="96" y2="172"/><line x1="416" y1="172" x2="446" y2="172"/><line x1="66" y1="196" x2="96" y2="196"/><line x1="416" y1="196" x2="446" y2="196"/><line x1="66" y1="220" x2="96" y2="220"/><line x1="416" y1="220" x2="446" y2="220"/><line x1="66" y1="244" x2="96" y2="244"/><line x1="416" y1="244" x2="446" y2="244"/><line x1="66" y1="268" x2="96" y2="268"/><line x1="416" y1="268" x2="446" y2="268"/><line x1="66" y1="292" x2="96" y2="292"/><line x1="416" y1="292" x2="446" y2="292"/><line x1="66" y1="316" x2="96" y2="316"/><line x1="416" y1="316" x2="446" y2="316"/><line x1="66" y1="340" x2="96" y2="340"/><line x1="416" y1="340" x2="446" y2="340"/><line x1="66" y1="364" x2="96" y2="364"/><line x1="416" y1="364" x2="446" y2="364"/></g>
+<rect x="96" y="136" width="320" height="240" rx="6" fill="#b8332a"/>
+<rect x="112" y="152" width="288" height="208" fill="none" stroke="#efe2c4" stroke-width="12"/>
+<rect x="128" y="168" width="256" height="176" fill="none" stroke="#f0b24a" stroke-width="5"/>
+<polygon points="256.0,182.0 330.0,256.0 256.0,330.0 182.0,256.0" fill="#f0b24a"/>
+<polygon points="256.0,212.0 300.0,256.0 256.0,300.0 212.0,256.0" fill="#24406b"/>
+<polygon points="256.0,242.0 270.0,256.0 256.0,270.0 242.0,256.0" fill="#efe2c4"/>
+<clipPath id="c"><rect x="96" y="136" width="320" height="240" rx="6"/></clipPath>
+<g clip-path="url(#c)"><polygon points="96,136 232,136 152,376 96,376" fill="#2a2420"/><circle cx="132" cy="186" r="24" fill="#17130f"/><circle cx="160" cy="292" r="32" fill="#17130f"/><circle cx="118" cy="344" r="16" fill="#3b3129"/><circle cx="196" cy="200" r="12" fill="#3b3129"/></g>
+<line x1="232" y1="126" x2="152" y2="386" stroke="#8fd3ff" stroke-width="16" stroke-linecap="round" opacity=".9"/>
+<polygon points="392.0,66.0 401.9,110.1 446.0,120.0 401.9,129.9 392.0,174.0 382.1,129.9 338.0,120.0 382.1,110.1" fill="#fff3d0"/>
+</g>
+</svg>

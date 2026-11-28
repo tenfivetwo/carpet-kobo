@@ -108,6 +108,7 @@
   - 見下ろし版・一人称版：carpet-kobo-save-v1、スロット carpet-kobo-slot-1〜3（この2つは同じ場所で開くとセーブを共有する）
   - 指示型：carpet-kobo-cmd-save-v1、スロット carpet-kobo-cmd-slot-1〜3、お試し carpet-kobo-cmd-trial-v1。GitHub Pages では3版が同じ場所になるので、指示型だけ名前を分けた（指示型のセーブを見下ろし版が読むと止まっていたため）。前の名前に残っている指示型のセーブ（S.known があるもの）は、開いたときに新しい名前へ移す
 - アイコン：favicon.svg（タブ用）・favicon-32.png・apple-touch-icon.png（iPhone のホーム画面用 180px）・icon-192.png・icon-512.png・icon-maskable-512.png（Android 用）。絵は、左下が真っ黒・右上が洗い上がった赤い絨毯（金の菱形の模様と房）、境目に水切りの水色の筋、角にきらめき。指示型は manifest.webmanifest も読む（ホーム画面に追加すると、横向き・全画面で指示型が開く）
+  - **アイコンを変えたら `?v=` の番号を上げる**（3つの版の head にある favicon・apple-touch-icon・manifest のアドレスと、manifest.webmanifest の中の icons の3つ。いまは 2026112801）。iPhone の Safari は同じアドレスのアイコンをしまっておき、ホーム画面に追加し直しても古いままになるため（親子チャットと同じ直し方）。番号を上げたあと、iPhone はホーム画面のアイコンを消して追加し直すと新しくなる。Android は manifest の id（command.html）で同じアプリと分かるので、しばらくすると入れ替わる
 
 ## 進み具合
 

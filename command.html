@@ -13,6 +13,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
+.copy{margin-top:8px;font-size:10.5px;color:var(--muted);opacity:.75;text-align:right;letter-spacing:.02em}
 /* 正面から見下ろす洗い場の上に、指示書・予定表・計器を浮かべる */
 :root{
   --bg:#1c2026; --panel:rgba(24,28,34,.86); --panel2:rgba(46,52,62,.95); --line:rgba(255,255,255,.13);
@@ -454,6 +455,7 @@ body.phone #guideClose{display:block;position:sticky;top:0;margin-left:auto;z-in
     <div class="keys" style="margin-bottom:8px">黒ずみ（全体の黒さ）はどの薬剤でも落ちる（中性洗剤がいちばん）。シミは合う薬剤でないとほとんど落ちない。しつこいシミは、洗剤の行の「2つを混ぜる」で薬剤を調合する。検査ライトでは、シミがシミごとの色で光る</div>
     <h3>キー</h3>
     <div class="keys">1〜8: 作業を予定表に積む<br>スペース: 一時停止／再開<br>Q・E: 開いているすすぎの水圧<br>F: 検査ライト（残った汚れが赤、洗剤・泡の残りが白、水分が青）</div>
+    <div class="copy">© 2026 tenfivetwo</div>
     <button id="btnTrial" type="button" class="reset">🧪 開発用：機材のレベルを選んで試す</button>
     <button id="btnReset" type="button" class="reset">最初からやり直す</button>
   </div>
@@ -4185,7 +4187,7 @@ if (!carpet) {
   if (!S.seen) {
     showModal(`<h2>指示型 Carpet Restoration Cleaning へようこそ</h2>
       <div class="sub">用水路やドブ川から引き上げられた、真っ黒なカーペット。<br>あなたは親方です。作業員に「どこを・何で」洗うかを指示すると、作業員が壁ぎわの置き場から道具を取ってきて、範囲を奥から手前へ順に作業します。<br>範囲を選ぶ → 作業ボタンで予定表に積む。掃除機・洗剤・ブラシで汚れを浮かせ、すすぎで流し、床に広がった汚水は側溝へ。どの順番で、どの洗剤で、いつ床を片付けるかがあなたの腕の見せどころです。<br>一時停止（スペース）してゆっくり指示を考えても大丈夫。</div>
-      <div class="mfoot"><button type="button" class="primary" data-start>はじめる</button></div>`);
+      <div class="mfoot"><button type="button" class="primary" data-start>はじめる</button></div><div class="copy">© 2026 tenfivetwo</div>`);
   } else openOffers();
 }
 addEventListener('beforeunload', save);

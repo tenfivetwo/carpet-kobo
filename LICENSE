@@ -1,0 +1,26 @@
+Carpet Restoration Cleaning
+Copyright (c) 2026 tenfivetwo
+© 2026 tenfivetwo. All rights reserved.
+
+このリポジトリにある、作者（tenfivetwo）が作った部分の著作権は作者にあり、放棄していません。
+許可なく複製・改変・再配布・販売することはできません（遊ぶこと・中身を読むことは自由です）。
+
+The parts of this repository made by the author (tenfivetwo) are copyrighted
+and all rights are reserved. You may play the game and read the source, but you
+may not copy, modify, redistribute or sell it without permission.
+
+------------------------------------------------------------------------
+他の作者のもの（このリポジトリには含めず、ページを開いたときに外から読み込む）
+Third-party works (not included in this repository; loaded from outside at runtime)
+
+- three.js 0.160.0（3D の描画）
+  https://threejs.org/ ・ cdn.jsdelivr.net から読み込む
+  Copyright © 2010-2023 three.js authors. MIT License.
+  three.js の作者と、その MIT ライセンスの条件に従います。
+
+- 字体 Chakra Petch（Cadson Demak）・Zen Kaku Gothic New（Yoshimichi Ohira）
+  Google Fonts から読み込む
+  SIL Open Font License 1.1。それぞれの作者と、そのライセンスの条件に従います。
+
+上の © 2026 tenfivetwo の表示は、これらの他の作者のものには及びません。
+The copyright notice above does not apply to these third-party works.

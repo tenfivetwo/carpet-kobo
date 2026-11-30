@@ -7,6 +7,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2026112801">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
+.copy{margin-top:8px;font-size:10.5px;color:var(--muted);opacity:.75;text-align:right;letter-spacing:.02em}
 /* 正面から見下ろす洗い場の上に、作業用の計器と道具箱を浮かべる */
 :root{
   --bg:#1c2026; --panel:rgba(24,28,34,.86); --panel2:rgba(46,52,62,.95); --line:rgba(255,255,255,.13);
@@ -213,6 +214,7 @@ button.warnbtn{background:var(--warn);color:#2a1a05;border-color:transparent;fon
     </div>
     <h3>操作</h3>
     <div class="keys">マウス: 見回す（Esc でマウスを離す）<br>W A S D: 歩く（Shift で速歩き）<br>左クリック長押し: 道具を使う（視線の先に当たる）<br>E: 置き場の道具を取る／メカを握る・置く<br>ホイール／↑↓: ホースの水圧・洗剤の種類<br>Tab: 確認ビュー（上から見渡す）<br>F: 検査ライト（残った汚れが赤、洗剤・泡の残りが白、水分が青）<br>マウスが固定できないときは右ドラッグで見回す</div>
+    <div class="copy">© 2026 tenfivetwo</div>
     <button id="btnTrial" type="button" class="reset">🧪 全部最高スペックで試す</button>
     <button id="btnReset" type="button" class="reset">最初からやり直す</button>
   </div>
@@ -2422,7 +2424,7 @@ if (!carpet) {
   if (!S.seen) {
     showModal(`<h2>Carpet Restoration Cleaning（一人称版）</h2>
       <div class="sub">用水路やドブ川から引き上げられた、真っ黒なカーペット。作業員の目線で、自分の手で洗います。<br>道具は奥の壁ぎわの置き場にあります。近づいて見ながら E で取り、左クリック長押しで使います。ホースは上に向けるほど、勢いを上げるほど遠くへ飛びます。床に広がった汚水は水切りワイパーで手前の側溝へ。<br>Tab で上から見渡せます。マウスとキーボードで遊ぶパソコン向けです。</div>
-      <div class="mfoot"><button type="button" class="primary" data-start>はじめる</button></div>`);
+      <div class="mfoot"><button type="button" class="primary" data-start>はじめる</button></div><div class="copy">© 2026 tenfivetwo</div>`);
   } else openOffers();
 }
 addEventListener('beforeunload', save);

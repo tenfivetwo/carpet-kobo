@@ -121,7 +121,8 @@ button.primary{background:var(--accent);color:var(--accent-ink);border-color:tra
 #planRow[data-st=run] b{color:var(--text)}
 #planRow[data-st=done] b{color:var(--good)}
 #planRow[data-st=off] b,#planRow[data-st=miss] b{color:var(--muted);font-weight:400}
-#phPlan{font-size:11.5px;padding:3px 8px!important;border-radius:999px}
+#phPlan,#phDue{font-size:11.5px;padding:3px 8px!important;border-radius:999px}
+#phDue[data-late="1"],#vDue.late{color:var(--bad)}#phDue[data-late="1"]{border-color:var(--bad)}
 #phPlan[data-st=open]{color:var(--accent);border-color:var(--accent)}
 #phPlan[data-st=done]{color:var(--good);border-color:var(--good)}
 .qctrl{display:flex;gap:6px;align-items:center}
@@ -348,7 +349,7 @@ body.phone #guideClose{display:block;position:sticky;top:0;margin-left:auto;z-in
 <canvas id="c" tabindex="0"></canvas>
 <div id="hud">
   <!-- スマホのときだけ出る：上の帯・状態の札・下のタブ・メニュー・横向きのお願い -->
-  <div id="phTop"><b id="phMoney" class="num">¥0</b><button id="phPause" type="button">⏸ 一時停止</button><button id="phSpeed" type="button" title="作業の速さ（押すたびに切り替わる）">×4</button><button id="phView" type="button" title="見え方を切り替える（2本指でも寄り具合を変えられる）">⤢全体</button><button id="phPlan" type="button" hidden></button><div id="phNow"></div></div>
+  <div id="phTop"><b id="phMoney" class="num">¥0</b><button id="phPause" type="button">⏸ 一時停止</button><button id="phSpeed" type="button" title="作業の速さ（押すたびに切り替わる）">×4</button><button id="phView" type="button" title="見え方を切り替える（2本指でも寄り具合を変えられる）">⤢全体</button><button id="phPlan" type="button" hidden></button><button id="phDue" type="button" hidden title="納期（過ぎると売値から3〜15%値引き）"></button><div id="phNow"></div></div>
   <div id="phMini" class="card" hidden></div>
   <div id="phTabs">
     <button type="button" data-tab="order"><span class="i">🧰</span>作業</button>
@@ -401,6 +402,8 @@ body.phone #guideClose{display:block;position:sticky;top:0;margin-left:auto;z-in
     <div class="rings"><div class="ring" id="rClean"><svg viewBox="0 0 64 64"><circle class="rb" cx="32" cy="32" r="27"/><circle class="rf" cx="32" cy="32" r="27"/><circle class="rt" cx="32" cy="32" r="27" style="stroke-dashoffset:-144.20"/></svg><div class="rv"><b id="vClean" class="num">0%</b><span>仕上がり</span></div></div><div class="ring" id="rDry"><svg viewBox="0 0 64 64"><circle class="rb" cx="32" cy="32" r="27"/><circle class="rf" cx="32" cy="32" r="27"/><circle class="rt" cx="32" cy="32" r="27" style="stroke-dashoffset:-156.08"/></svg><div class="rv"><b id="vDry" class="num">0%</b><span>乾燥</span></div></div>
       <div class="money2"><span>予想売値</span><b id="estPrice" class="num">？</b><span>相場</span><b id="cvalue" class="num sm">？</b></div></div>
     <div class="row" id="planRow" hidden><span>📋 段取りボーナス</span><b id="vPlan">-</b></div>
+    <div class="row" id="dueRow" hidden><span>⏱ 納期</span><b id="vDue" class="num">-</b></div>
+    <div class="row" id="costRow" hidden><span>💡 使った費用（電気・水道・薬剤）</span><b id="vCost" class="num">¥0</b></div>
     <div class="chips4">
       <span class="ch" id="cDeb"><i></i>砂・ヘドロ<b id="vDeb" class="num">-</b></span>
       <span class="ch" id="cGrime"><i></i>黒ずみ<b id="vGrime" class="num">-</b></span>
@@ -429,6 +432,8 @@ body.phone #guideClose{display:block;position:sticky;top:0;margin-left:auto;z-in
       <li>積まれた作業は、作業員が道具を壁ぎわへ取りに行き、範囲を<b>奥から手前へ</b>順に作業する</li>
       <li>予定表の行は<b>クリック</b>で開いて、あとからいつでも中身を変えられる。<b>ドラッグ</b>で並べ替え、✕ で取り消し。作業の途中でも差し替えられる</li>
       <li><b>一時停止</b>（スペース）中も指示は出せる。×2・×4 で早送り</li>
+      <li>💡 <b>費用</b>：掃除機・ドライヤーなど電動の道具・洗浄メカは電気、すすぎは水道（水圧が高いほど多い）、洗剤は薬剤のお金が、使った時間だけかかる。強い機材ほど食う。出荷のときに売値から引く（うちわ・デッキブラシ・水切りワイパーなど手で動かす道具は電気代なし）</li>
+      <li>⏱ <b>納期</b>：仕入れたときに決まる（状態の窓に残りの時間）。一時停止中は進まない。過ぎてから出荷すると売値から 3〜15% 値引き</li>
       <li>📋 <b>段取りボーナス</b>：一時停止して指示を全部積み、再開。そのあと指示を変えずに仕上がり85%に届けば売値 +10%（状態の窓に出る）</li>
     </ol>
     <h3>洗い方の手順</h3>
@@ -2583,6 +2588,7 @@ function detAdvice(d, st) {
   return { rec: -1, msg: '目立つシミはない' };
 }
 function updateStats() {
+  renderCostDue();
   const fl = $('#vFloor'), L = Math.round(floorLiters);
   fl.textContent = L + ' L'; fl.className = 'num' + (L > 25 ? ' bad' : L > TIDY_LITERS ? ' warn' : '');
   if (!carpet || !carpet.ready) { if (detTipText) { detTipText = ''; $('#detTip').innerHTML = ''; } if (recDet !== -1) { recDet = -1; renderOrder(); } return; }
@@ -2707,9 +2713,11 @@ function buyOffer(k) {
   const d = o._d || carpetData(o);
   delete o._d;
   carpet = createCarpet(o, d);
+  setDue();
   closeModal(); fitCam(); goHome(); refreshUI(); save();
   chime([440, 554]);
   toast('洗い場に広げた。まずは「掃除機」を押して砂とヘドロを吸い取ろう');
+  toast(`納期は 約${fmtT(carpet.spec.due / speedMul)}（今の速さで・一時停止中は進まない）。過ぎると売値から 3〜15% 値引き`);
 }
 
 /* ---------- 出荷 ---------- */
@@ -2732,8 +2740,10 @@ function doShip(st) {
   const sp = carpet.spec, g = grade(st.clean), tidy = floorLiters <= TIDY_LITERS;
   const basePrice = Math.round(sp.value * priceMul(st.clean) / 10) * 10, bonus = tidy && st.clean >= PASS_CLEAN ? Math.round(basePrice * 0.05 / 10) * 10 : 0;
   const planBonus = sp.plan === 'done' && st.clean >= PASS_CLEAN ? Math.round(basePrice * PLAN_RATE / 10) * 10 : 0;
-  const price = basePrice + bonus + planBonus, profit = price - sp.buy;
-  S.money += price; S.stats.done++; S.stats.sales += price;
+  const gross = basePrice + bonus + planBonus, late = lateBy(sp) > 0, latePct = late ? 3 + Math.floor(Math.random() * 13) : 0;
+  const lateCut = late ? Math.round(gross * latePct / 100 / 10) * 10 : 0, price = gross - lateCut;
+  const cost = NOCOST ? 0 : costOf(sp), profit = price - sp.buy - cost;
+  S.money = Math.max(0, S.money + price - cost); S.stats.done++; S.stats.sales += price;
   if (!S.stats.best || 'SABCD'.indexOf(g) < 'SABCD'.indexOf(S.stats.best)) S.stats.best = g;
   if (st.clean >= PASS_CLEAN) {
     const m = props.hang[hangIdx % 3]; hangIdx++;
@@ -2756,8 +2766,10 @@ function doShip(st) {
         <div class="row"><span>相場（完全な状態）</span><b class="num">${yen(sp.value)}</b></div>
         ${bonus ? `<div class="row"><span>床の片付けボーナス（床の汚水 ${TIDY_LITERS}L 以下）</span><b class="num" style="color:var(--good)">+${yen(bonus)}</b></div>` : ''}
         ${planBonus ? `<div class="row"><span>段取りボーナス（動き出す前に積んだ指示だけで仕上げた）</span><b class="num" style="color:var(--good)">+${yen(planBonus)}</b></div>` : ''}
+        ${lateCut ? `<div class="row"><span>納期遅れの値引き（${fmtT(lateBy(sp) / speedMul)} 遅れ・${latePct}%引き）</span><b class="num" style="color:var(--bad)">−${yen(lateCut)}</b></div>` : sp.due ? `<div class="row"><span>納期</span><b class="num" style="color:var(--good)">間に合った</b></div>` : ''}
         <div class="row"><span>売値</span><b class="num" style="color:var(--accent);font-size:18px">${yen(price)}</b></div>
-        <div class="row"><span>利益（売値 − 仕入れ ${yen(sp.buy)}）</span><b class="num" style="color:${profit >= 0 ? 'var(--good)' : 'var(--bad)'}">${profit >= 0 ? '+' : ''}${yen(profit)}</b></div>
+        <div class="row"><span>使った費用（${NOCOST ? 'コストなしで試し中' : costBreak(sp) || 'なし'}）</span><b class="num" style="color:var(--bad)">${cost ? '−' + yen(cost) : '¥0'}</b></div>
+        <div class="row"><span>利益（売値 − 仕入れ ${yen(sp.buy)} − 費用）</span><b class="num" style="color:${profit >= 0 ? 'var(--good)' : 'var(--bad)'}">${profit >= 0 ? '+' : ''}${yen(profit)}</b></div>
       </div></div>
     <div class="mfoot"><button type="button" data-shop>🛠 機材ショップ</button><button type="button" class="primary" data-next>次のカーペットを仕入れる</button></div>`);
   refreshUI(); save();
@@ -3002,6 +3014,53 @@ function renderPlan() {
   $('#vPlan').textContent = { open: `挑戦できる +${r}%`, run: '段取りどおり進行中', done: `決まり！ +${r}%`, off: 'なし（予定表を変えた）', miss: 'なし（基準に届かず）' }[p];
   row.title = planHelp();
   chip.textContent = { open: `📋+${r}%`, run: '📋段取り中', done: `📋+${r}%✓`, off: '📋なし', miss: '📋なし' }[p];
+}
+
+/* ---------- 費用：電気（掃除機・電動の道具・洗浄メカ）・水道（すすぎ・洗浄メカ）・薬剤（洗剤・洗浄メカ）は、
+   使った時間だけお金がかかる。出荷のときに売値から引く。手で動かす道具（うちわ・デッキブラシ・手押しスプレー・水切りワイパー）は電気がいらない ---------- */
+// 作業の1秒あたりの費用（円）。L は機材のレベル 0〜4（強い機材ほど食う）。すすぎは水圧を上げるほど水を使う
+const COST = {
+  vac:   L => ({ elec: 1.2 + 0.3 * L }),
+  dry:   L => (L ? { elec: 1.2 + 0.5 * L } : {}),                 // うちわ（Lv1）はただ。ドライヤーから電気
+  brush: L => (L >= 2 ? { elec: 0.6 + 0.3 * L } : {}),            // 回転ブラシ（Lv3）から電気
+  rinse: L => ({ water: (0.5 + 1.5 * pressure) * (1 + 0.15 * L) }),
+  spray: L => ({ det: curDet === 0 ? 0.8 : DETS[curDet].mix ? 2.6 : 1.6, ...(L >= 2 ? { elec: 0.4 } : {}) }), // 電動噴霧器（Lv3）から電気
+  mech:  L => ({ elec: 2.5 + 0.6 * L, water: 1.2, det: curDet === 0 ? 0.8 : 1.6 }),
+};
+const COST_NAME = { elec: '電気', water: '水道', det: '薬剤' };
+let NOCOST = false; // 開発用の「コストなし」で true になる（公開版ではずっと false）
+function costOf(sp) { const c = sp && sp.cost; return c ? Math.round(c.elec + c.water + c.det) : 0; }
+function costBreak(sp) { const c = sp && sp.cost; return c ? Object.keys(COST_NAME).filter(k => c[k] >= 0.5).map(k => `${COST_NAME[k]} ${yen(Math.round(c[k]))}`).join('・') : ''; }
+function chargeUse(dt) {
+  if (NOCOST || !carpet || !COST[tool]) return;
+  const sp = carpet.spec, c = sp.cost || (sp.cost = { elec: 0, water: 0, det: 0 }), u = COST[tool](S.lv[tool] || 0);
+  for (const k in u) c[k] += u[k] * dt;
+}
+/* ---------- 納期：仕入れたときに決まる。作業が動いている時間（一時停止中は数えない）が納期を過ぎたら、
+   出荷のときに売値から 3〜15% のどれかを値引きされる ---------- */
+// 目安の流れ（1回ずつ）の見積もり × DUE_MUL ＋ DUE_ADD 秒。実際は洗剤〜すすぎを3回ほどくり返すので、ちゃんとやれば少し余る程度
+const DUE_PLAN = ['vac', 'vac', 'spray', 'brush', 'rinse', 'wring', 'dry', 'dry'], DUE_MUL = 4, DUE_ADD = 60;
+function setDue() {
+  const sp = carpet.spec, r = resolveRange({ key: 'all' });
+  let t = 0, prev = 'vac';
+  if (r) for (const kind of DUE_PLAN) { t += estimate({ kind, r, rk: 'all', det: 0, pres: 0.45, pace: 1 }, prev); prev = JOBS[kind].tool; }
+  sp.due = Math.round(t * DUE_MUL + DUE_ADD); sp.t = 0;
+}
+function lateBy(sp) { return sp && sp.due ? sp.t - sp.due : -Infinity; }
+function renderCostDue() {
+  const sp = carpet && carpet.ready ? carpet.spec : null, dr = $('#dueRow'), chip = $('#phDue'), cr = $('#costRow');
+  dr.hidden = chip.hidden = !sp || !sp.due; cr.hidden = !sp;
+  if (!sp) return;
+  if (sp.due) {
+    const late = lateBy(sp), v = $('#vDue');
+    v.textContent = late > 0 ? `${fmtT(late / speedMul)} 遅れ（売値 3〜15%引き）` : `あと 約${fmtT(-late / speedMul)}`;
+    v.classList.toggle('late', late > 0); chip.dataset.late = late > 0 ? '1' : '';
+    chip.textContent = late > 0 ? '⏱遅れ' : `⏱${fmtT(-late / speedMul)}`;
+    dr.title = chip.title = `納期は作業の時間で ${fmtT(sp.due / speedMul)}（今の速さで）。一時停止中は進まない。過ぎると出荷のときに売値から 3〜15% 値引き`;
+  }
+  const vc = $('#vCost');
+  vc.textContent = NOCOST ? 'なし（テスト用）' : yen(costOf(sp));
+  cr.title = NOCOST ? 'コストなしで試しています（開発用）' : (costBreak(sp) || 'まだ使っていない') + '。出荷のときに売値から引きます。手で動かす道具（うちわ・デッキブラシ・手押しスプレー・水切りワイパー）は電気代なし';
 }
 
 function addJob(kind) {
@@ -3443,6 +3502,15 @@ $('#btnGuide').onclick = () => { const g = $('#guide'); g.hidden = !g.hidden; };
 $('#btnMute').onclick = () => { S.mute = !S.mute; refreshUI(); save(); };
 /* ========== 開発用（公開版ではこの区切りの中・#btnTrial・showcase の行を消す） ==========
    機材のレベルを1つずつ選んでお試しモードで遊ぶ。見本を並べて、各レベルの機材を画面で見比べる */
+// コストなし（テスト用）：URL に ?nocost=1 を付けて開く、または案内の「💸 開発用：コストなし」ボタンで切り替え（覚えておく）
+try { NOCOST = /[?&]nocost=1\b/.test(location.search) || localStorage.getItem('carpet-kobo-nocost') === '1'; } catch (e) { NOCOST = /[?&]nocost=1\b/.test(location.search); }
+if (NOCOST) $('#topbar').insertAdjacentHTML('beforeend', '<span id="nocostTag" style="font-size:12px;font-weight:800;color:#06251a;background:var(--good);border-radius:99px;padding:4px 10px">💸 コストなし（テスト用）</span>');
+{
+  const b = document.createElement('button'); b.id = 'btnNoCost'; b.type = 'button'; b.className = 'reset';
+  b.textContent = NOCOST ? '💸 開発用：コストなしをやめる' : '💸 開発用：コストなし（電気・水道・薬剤をただに）';
+  b.onclick = () => { try { if (NOCOST) localStorage.removeItem('carpet-kobo-nocost'); else localStorage.setItem('carpet-kobo-nocost', '1'); } catch (e) {} save(); location.href = location.pathname; };
+  $('#btnTrial').after(b);
+}
 const DEV = { lv: { vac: 4, spray: 4, brush: 4, rinse: 4, sq: 4, dry: 4, mech: 4 }, ex: { conc: 3, dehum: 3, route: 3 } };
 document.head.insertAdjacentHTML('beforeend', `<style>
 .devrow{display:grid;grid-template-columns:96px 1fr;gap:4px 8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}
@@ -4035,6 +4103,8 @@ function sim(dt) {
   const sp = W.lastHead.distanceTo(W.head) / Math.max(dt, 0.001);
   toolSpeed = lerp(toolSpeed, Math.min(sp, 4), 0.25);
   const active = working && !!tool && !W.task.length;
+  if (active) chargeUse(dt);
+  if (carpet && carpet.ready && !shipSeq && carpet.spec.due) carpet.spec.t = (carpet.spec.t || 0) + dt;
   oozeAmt = 0;
   // 水切りワイパー（水切り・床の水）は水を範囲の外へ押し出すのが仕事なので、範囲で切らない
   clipR = active && curJob && JOBS[curJob.kind].tool !== 'sq' ? curJob.r : null;
@@ -4156,7 +4226,7 @@ function phUpdate() {
   $('#phMute').textContent = S.mute ? '🔇 音：切' : '🔊 音：入';
   $('#phStat').textContent = $('#stat').textContent;
   // 開発用のボタン（お試しモードのレベル・通常に戻る・機材のレベルを試す）も、スマホではここから押す
-  const dev = [['btnDevLv', '🧪 レベル'], ['btnTrialExit', '通常に戻る'], ['btnTrial', '🧪 開発用']].filter(([id]) => document.getElementById(id));
+  const dev = [['btnDevLv', '🧪 レベル'], ['btnTrialExit', '通常に戻る'], ['btnTrial', '🧪 開発用'], ['btnNoCost', NOCOST ? '💸 コストありに戻す' : '💸 コストなし']].filter(([id]) => document.getElementById(id));
   const html = dev.map(([id, t]) => `<button type="button" data-ph="${id}">${t}</button>`).join('');
   if ($('#phDev').innerHTML !== html) $('#phDev').innerHTML = html;
 }
